@@ -153,10 +153,89 @@ section {
 .events li {
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 20px 12px;
   text-align: center;
   font-weight: 400;
   letter-spacing: 0.04em;
+  transition: border-color 0.2s;
+}
+
+/* Each box is a link to its gallery: the whole box can be tapped */
+.events li a {
+  display: block;
+  padding: 20px 12px;
+  color: var(--text);
+  text-decoration: none;
+  border-radius: var(--radius);
+  transition: background 0.2s, color 0.2s;
+}
+
+.events li:hover { border-color: var(--text); }
+
+.events li a:hover,
+.events li a:focus-visible {
+  background: var(--text);
+  color: var(--bg);
+}
+
+/* ---- Gallery pages (gallery/*.html) ---- */
+
+/* "Home" tab, top left (the language tab is top right) */
+.back-link {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 10;
+  padding: 6px 14px;
+  border: 1px solid var(--text);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  background: var(--bg);
+  transition: background 0.2s, color 0.2s;
+}
+
+.back-link:hover,
+.back-link:focus-visible {
+  background: var(--text);
+  color: var(--bg);
+}
+
+/* smaller logo at the top of gallery pages */
+.hero-small .logo { width: 120px; }
+
+/* gallery title looks like the section titles on the home page */
+.theme-gallery h1 {
+  font-size: 2rem;
+  text-align: center;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.theme-gallery h1:lang(he) { letter-spacing: 0.04em; }
+.theme-gallery h1::after {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 1px;
+  background: var(--text);
+  margin: 0.7em auto 0;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: 1fr;          /* phones: one photo per row */
+  gap: 12px;
+  margin: 24px 0 32px;
+}
+
+.photo-grid img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius);
+  background: var(--bg-soft);
 }
 
 /* ---- Contact buttons ---- */
@@ -263,6 +342,9 @@ footer {
   .logo { width: 260px; }
 
   .events ul { grid-template-columns: repeat(3, 1fr); }
+
+  .hero-small .logo { width: 140px; }
+  .photo-grid { grid-template-columns: repeat(3, 1fr); }
 
   .contact-buttons {
     flex-direction: row;
