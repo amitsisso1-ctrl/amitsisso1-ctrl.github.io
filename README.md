@@ -40,7 +40,7 @@ Tip: make photos smaller before uploading (about 1600px wide, under 500 KB each)
 Portrait photos (tall, 4:5) look best in the slider.
 
 ### 4. Theme galleries (the "My Photography" boxes)
-Each box on the home page opens its own gallery page with 6 photos.
+Each box on the home page opens its own gallery page with a slider of 5 photos.
 The "And more…" box opens WhatsApp.
 
 | Box | Hebrew page | English page | Photo folder |
@@ -52,7 +52,7 @@ The "And more…" box opens WhatsApp.
 | Family | `gallery/family.html` | `en/gallery/family.html` | `images/family/` |
 
 To add photos, for example Nature:
-1. Put the photos in `images/nature/` (for example `photo-1.jpg` … `photo-6.jpg`).
+1. Put the photos in `images/nature/` (for example `photo-1.jpg` … `photo-5.jpg`).
 2. In `gallery/nature.html` change each `../images/photo-placeholder.svg` to `../images/nature/photo-1.jpg`, etc.
 3. In `en/gallery/nature.html` do the same, but with `../../` at the start: `../../images/nature/photo-1.jpg`.
 
