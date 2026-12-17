@@ -4,7 +4,7 @@ Instructions for Claude when working in this repo.
 
 ## About me
 
-I'm Amit, an aspiring event photographer in Ashdod. I'm new to coding, Git and GitHub, and English is my second language.
+I'm Amit, a professional photographer in Ashdod. I'm new to coding, Git and GitHub, and English is my second language.
 
 ## Rules
 

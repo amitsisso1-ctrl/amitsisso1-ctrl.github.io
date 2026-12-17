@@ -1,6 +1,6 @@
-# Amit Sisso – Event Photography
+# Amit Sisso – Photography
 
-Portfolio website for Amit Sisso, event photographer in Ashdod.
+Portfolio website for Amit Sisso, professional photographer in Ashdod.
 
 Live site: https://amitsisso1-ctrl.github.io
 
