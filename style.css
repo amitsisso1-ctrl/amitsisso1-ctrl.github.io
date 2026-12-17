@@ -153,49 +153,76 @@ section {
 .events li {
   border: 1px solid var(--line);
   border-radius: var(--radius);
+  background: var(--bg);
   text-align: center;
   font-weight: 400;
   letter-spacing: 0.04em;
-  transition: border-color 0.2s;
+  transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
 }
 
-/* Each box is a link to its gallery: the whole box can be tapped */
-.events li a {
+/* Each box is a link to its gallery: the whole box can be tapped.
+   Same colors as before – never blue, never underlined. */
+.events li a,
+.events li a:visited {
   display: block;
   padding: 20px 12px;
   color: var(--text);
   text-decoration: none;
   border-radius: var(--radius);
-  transition: background 0.2s, color 0.2s;
 }
 
-.events li:hover { border-color: var(--text); }
-
-.events li a:hover,
-.events li a:focus-visible {
-  background: var(--text);
-  color: var(--bg);
+/* Small gray arrow after each name = "this opens something".
+   Helps on phones, where there is no mouse hover. */
+.events li a::after {
+  content: "→";
+  display: inline-block;
+  margin-inline-start: 0.45em;
+  color: var(--muted);
+  font-size: 0.85em;
+  transition: transform 0.25s, color 0.25s;
 }
+.events li a:lang(he)::after { content: "←"; }
+
+/* Mouse over a box: dark border, lifts a little, soft shadow */
+.events li:hover,
+.events li:focus-within {
+  border-color: var(--text);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+.events li:hover a::after { color: var(--text); transform: translateX(3px); }
+.events li:lang(he):hover a::after { transform: translateX(-3px); }
+
+/* Finger tap on a phone: box turns light gray for a moment */
+.events li a:active { background: var(--bg-soft); }
+
+.events li a:focus-visible { outline: 1px solid var(--text); outline-offset: 2px; }
 
 /* ---- Gallery pages (gallery/*.html) ---- */
 
 /* "Home" tab, top left (the language tab is top right) */
-.back-link {
+.back-link,
+.back-link:visited {
   position: absolute;
   top: 16px;
   left: 16px;
   z-index: 10;
-  padding: 6px 14px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;              /* big and easy to tap */
+  padding: 8px 22px;
   border: 1px solid var(--text);
   border-radius: 999px;
   color: var(--text);
-  font-size: 0.8rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   text-decoration: none;
   background: var(--bg);
   transition: background 0.2s, color 0.2s;
 }
+.back-link:lang(he) { letter-spacing: 0.04em; }
 
 .back-link:hover,
 .back-link:focus-visible {
@@ -203,15 +230,18 @@ section {
   color: var(--bg);
 }
 
-/* smaller logo at the top of gallery pages */
+/* smaller logo at the top of gallery pages (pushed down to clear the Home tab) */
+.hero-small { padding-top: 84px; }
 .hero-small .logo { width: 120px; }
 
-/* gallery title looks like the section titles on the home page */
+/* gallery title: centered, like the section titles on the home page */
+.theme-gallery { text-align: center; }
 .theme-gallery h1 {
   font-size: 2rem;
   text-align: center;
   letter-spacing: 0.18em;
   text-transform: uppercase;
+  padding: 0 16px;
 }
 .theme-gallery h1:lang(he) { letter-spacing: 0.04em; }
 .theme-gallery h1::after {
@@ -223,20 +253,8 @@ section {
   margin: 0.7em auto 0;
 }
 
-.photo-grid {
-  display: grid;
-  grid-template-columns: 1fr;          /* phones: one photo per row */
-  gap: 12px;
-  margin: 24px 0 32px;
-}
-
-.photo-grid img {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  border-radius: var(--radius);
-  background: var(--bg-soft);
-}
+/* "Back to Home" button under the slider */
+.theme-gallery .contact-buttons { margin-top: 32px; padding: 0 16px; }
 
 /* ---- Contact buttons ---- */
 .contact { text-align: center; }
@@ -300,6 +318,7 @@ section {
   gap: 12px;
   overflow-x: auto;                 /* scroll sideways */
   scroll-snap-type: x mandatory;    /* stop neatly on each photo */
+  align-items: flex-start;          /* photos keep their own shape */
   padding: 24px 16px 12px;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
@@ -308,6 +327,8 @@ section {
 
 .slider img {
   flex: 0 0 82%;                    /* phone: one big photo + a peek of the next */
+  min-width: 0;                     /* let the photo be smaller than its file size */
+  height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
   border-radius: var(--radius);
@@ -344,7 +365,6 @@ footer {
   .events ul { grid-template-columns: repeat(3, 1fr); }
 
   .hero-small .logo { width: 140px; }
-  .photo-grid { grid-template-columns: repeat(3, 1fr); }
 
   .contact-buttons {
     flex-direction: row;
